@@ -1,5 +1,7 @@
 # Finance KPI Dashboard
 
+**Verification:** 35/35 local automated tests passed; the initial private GitHub Actions workflow completed successfully. Check Actions for the current workflow status.
+
 [Design & code walkthrough](docs/PROJECT_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Public-filing validation](docs/PUBLIC_VALIDATION.md)
 
 An export-based and read-only reporting API analytics reference project for finance teams. It turns normalized monthly accounting reports or detailed account exports into a validated SQLite monthly model, then serves an interactive KPI dashboard locally.

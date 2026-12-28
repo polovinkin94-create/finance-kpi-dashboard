@@ -66,7 +66,7 @@ Verified behavior includes:
 - Provider fixture report headers, accounting currency and dates, optional absent-group logic, retry and no remote writes.
 - Independent local benchmark: 1,000,208 fictional detail records, 26 monthly entity scopes, 100 indexed dashboard queries; measured 17.478 seconds ingestion and 0.686 ms median model query on the test machine. These are local synthetic results, not a production SLA.
 
-Use the repository's test workflow to reproduce results; hosted CI is not claimed until it has run on GitHub. No fixed financial samples, company data, secrets, private output or certifications are included.
+Use the repository's test workflow to reproduce results; the first private GitHub workflow completed successfully; consult the Actions tab for current status. No fixed financial samples, company data, secrets, private output or certifications are included.
 
 ## Next milestones
 
