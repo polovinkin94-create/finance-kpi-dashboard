@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance KPI dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/dashboard.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" aria-label="Finance KPI dashboard"><span class="brand-mark" aria-hidden="true">K</span><div><strong>Finance KPI</strong><small>Local analytics workspace</small></div></div>
+  <div class="top-right"><span class="live-tag"><i></i> READ ONLY</span><button type="button" id="privacy" class="outline" aria-pressed="false">Hide amounts</button></div>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FINANCIAL INTELLIGENCE / MONTHLY VIEW</p>
+    <h1>Financial performance</h1>
+    <p class="muted">Period-level profitability, liquidity and working-capital signals.</p>
+  </div>
+  <div class="Filters">
+    <label>Entity<select id="entity" aria-label="Select entity"></select></label>
+    <label>Reporting month<select id="period" aria-label="Select reporting month"></select></label>
+  </div>
+</section>
+<div id="error" class="error" role="alert" hidden></div>
+<section class="sourcebar" aria-label="Report scope and provenance">
+  <div><span class="tiny">SOURCE</span><strong id="source">—</strong></div>
+  <div><span class="tiny">CURRENCY / BASIS</span><strong id="basis">—</strong></div>
+  <div><span class="tiny">WAREHOUSE LOADED (UTC)</span><strong id="fresh">—</strong></div>
+  <div><span class="tiny">SUPPORTING EVIDENCE</span><strong id="detail-status">—</strong></div>
+</section>
+<section aria-labelledby="profitability">
+  <div class="section-title"><div><p class="eyebrow">01 / PERFORMANCE</p><h2 id="profitability">Profitability</h2></div><p class="section-note">Monthly flows · accrual basis</p></div>
+  <div class="kpi-grid" id="profit-cards"></div>
+</section>
+<section class="charts" aria-label="Performance trends">
+  <figure class="panel"><figcaption><div><h3>Revenue and cost of revenue</h3><p>Trailing 12 selected-entity months</p></div><span class="chart-chip">FLOW</span></figcaption><div class="legend"><span><i class="dot blue"></i> Revenue</span><span><i class="dot orange"></i> COGS</span></div><div id="flow-chart" class="chart"></div></figure>
+  <figure class="panel"><figcaption><div><h3>Profit margin trend</h3><p>Margin ratios; gaps mean missing or undefined</p></div><span class="chart-chip">RATIO</span></figcaption><div class="legend"><span><i class="dot teal"></i> Gross</span><span><i class="dot violet"></i> Net</span></div><div id="margin-chart" class="chart"></div></figure>
+</section>
+<section aria-labelledby="liquidity">
+  <div class="section-title"><div><p class="eyebrow">02 / FINANCIAL POSITION</p><h2 id="liquidity">Liquidity and working capital</h2></div><p class="section-note">Ending balances · not summed across months</p></div>
+  <div class="kpi-grid" id="liquidity-cards"></div>
+</section>
+<section class="charts wide" aria-label="Balance sheet trends">
+  <figure class="panel"><figcaption><div><h3>Cash, receivables and payables</h3><p>Month-end position by metric, without combining reporting currencies</p></div><span class="chart-chip">ENDING</span></figcaption><div class="legend"><span><i class="dot teal"></i> Cash</span><span><i class="dot blue"></i> AR</span><span><i class="dot orange"></i> AP</span></div><div id="balance-chart" class="chart"></div></figure>
+</section>
+<section class="panel drill" id="drilldown" aria-labelledby="drill-title">
+  <div class="drill-heading"><div><p class="eyebrow">03 / TRACEABLE DETAIL</p><h2 id="drill-title">Source and drilldown</h2><p id="drill-subtitle" class="muted">Choose a metric card to inspect its source.</p></div><div class="pager"><button type="button" id="prev" class="outline" disabled>Previous</button><button type="button" id="next" class="outline" disabled>Next</button></div></div>
+  <p id="drill-ref" class="source-ref"></p>
+  <div class="table-wrap"><table><thead><tr><th>Record</th><th>Account</th><th>Category</th><th>Kind</th><th>Contribution</th><th>Source reference</th></tr></thead><tbody id="drill-rows"></tbody></table></div>
+  <p id="drill-meta" class="muted" aria-live="polite"></p>
+</section>
+<footer>Local, read-only KPI review. Ingestion time is not evidence of live bank availability. Amount hiding affects display only, not access to locally stored data.</footer>
+</main>
+</body>
+</html>

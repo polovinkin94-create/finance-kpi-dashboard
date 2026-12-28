@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "environment": "sandbox",
+  "minorversion": 75,
+  "entities": [
+    {
+      "entity": "example",
+      "currency": "USD",
+      "realm_id_env": "QBO_REALM_ID_EXAMPLE",
+      "access_token_env": "QBO_ACCESS_TOKEN_EXAMPLE",
+      "profile": "fictional-us-report"
+    }
+  ],
+  "profiles": {
+    "fictional-us-report": {
+      "accounting_standard": "account",
+      "reports": {
+        "ProfitAndLoss": {
+          "column_titles": [
+            "",
+            "Total"
+          ],
+          "allowed_top_groups": [
+            "group:Income",
+            "group:COGS",
+            "group:GrossProfit",
+            "group:Expenses",
+            "group:NetOperatingIncome",
+            "group:OtherIncome",
+            "group:OtherExpenses",
+            "group:NetOtherIncome",
+            "group:NetIncome"
+          ],
+          "metrics": {
+            "revenue": {
+              "path": [
+                "group:Income"
+              ],
+              "row": "summary",
+              "label": "Total Income",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "cogs": {
+              "path": [
+                "group:COGS"
+              ],
+              "row": "summary",
+              "label": "Total Cost of Goods Sold",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "opex": {
+              "path": [
+                "group:Expenses"
+              ],
+              "row": "summary",
+              "label": "Total Expenses",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "other_income": {
+              "path": [
+                "group:OtherIncome"
+              ],
+              "row": "summary",
+              "label": "Total Other Income",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "other_expense": {
+              "path": [
+                "group:OtherExpenses"
+              ],
+              "row": "summary",
+              "label": "Total Other Expenses",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "net_income": {
+              "path": [
+                "group:NetIncome"
+              ],
+              "row": "summary",
+              "label": "Net Income",
+              "when_absent": "error",
+              "absence_reason": null
+            }
+          }
+        },
+        "BalanceSheet": {
+          "column_titles": [
+            "",
+            "Total"
+          ],
+          "allowed_top_groups": [
+            "group:Assets",
+            "group:LiabilitiesAndEquity"
+          ],
+          "metrics": {
+            "cash": {
+              "path": [
+                "group:Assets",
+                "group:CurrentAssets",
+                "group:BankAccounts"
+              ],
+              "row": "summary",
+              "label": "Total Bank Accounts",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "ar": {
+              "path": [
+                "group:Assets",
+                "group:CurrentAssets",
+                "group:AR"
+              ],
+              "row": "summary",
+              "label": "Total Accounts Receivable",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "ap": {
+              "path": [
+                "group:LiabilitiesAndEquity",
+                "group:Liabilities",
+                "group:CurrentLiabilities",
+                "group:AP"
+              ],
+              "row": "summary",
+              "label": "Total Accounts Payable",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "current_assets": {
+              "path": [
+                "group:Assets",
+                "group:CurrentAssets"
+              ],
+              "row": "summary",
+              "label": "Total Current Assets",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "current_liabilities": {
+              "path": [
+                "group:LiabilitiesAndEquity",
+                "group:Liabilities",
+                "group:CurrentLiabilities"
+              ],
+              "row": "summary",
+              "label": "Total Current Liabilities",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "total_assets": {
+              "path": [
+                "group:Assets"
+              ],
+              "row": "summary",
+              "label": "Total Assets",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "total_liabilities": {
+              "path": [
+                "group:LiabilitiesAndEquity",
+                "group:Liabilities"
+              ],
+              "row": "summary",
+              "label": "Total Liabilities",
+              "when_absent": "error",
+              "absence_reason": null
+            },
+            "total_equity": {
+              "path": [
+                "group:LiabilitiesAndEquity",
+                "group:Equity"
+              ],
+              "row": "summary",
+              "label": "Total Equity",
+              "when_absent": "error",
+              "absence_reason": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

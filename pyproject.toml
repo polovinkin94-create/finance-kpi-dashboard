@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-kpi-dashboard"
+version = "1.0.0"
+description = "Local finance control and analysis toolkit"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+finance-kpi = "finance_kpi_dashboard.finance_kpi:main"
+finance-kpi-demo = "finance_kpi_dashboard.generate_demo:main"
+finance-kpi-benchmark = "finance_kpi_dashboard.benchmark:main"
+finance-kpi-qbo = "finance_kpi_dashboard.qbo_sync:main"
+finance-kpi-qbo-demo = "finance_kpi_dashboard.qbo_mock_demo:main"
+
+[tool.setuptools]
+packages = ["finance_kpi_dashboard"]
+package-dir = { "finance_kpi_dashboard" = "." }
+include-package-data = false
+
+[tool.setuptools.package-data]
+finance_kpi_dashboard = ["web/*.html", "web/*.css", "web/*.js", "config/qbo_sync.example.json"]
